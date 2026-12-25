@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}\newcommand{\half}{\tfrac12}\newcommand{\sq}{\Box_g}\newcommand{\cinf}{C^\infty}\newcommand{\ccinf}{C_c^\infty}
+\emergencystretch=1.5em
+\title{\vspace{-14mm}Classical and quantum completeness are not equivalent on closed manifolds}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Yves Colin de Verdi\`ere and Corentin Le Bihan studied how two properties of a formally self-adjoint differential operator on a closed manifold are related: completeness of the Hamiltonian flow of its symbol, and essential self-adjointness. As a possible answer they stated the conjecture that for operators of degree $2$ the two properties are equivalent. They proved it for a large class of operators on the circle and for wave operators of generic and of conformally flat Lorentzian metrics on $2$-tori. We show that the conjecture as printed is false in every dimension $\ge3$. The direction that fails is ``essentially self-adjoint implies complete''. There is a closed, locally homogeneous Lorentzian $4$-manifold with incomplete lightlike, timelike and spacelike geodesics whose wave operator is essentially self-adjoint. On a closed $3$-manifold there are Lorentzian metrics for which a non-empty open set of geodesics is incomplete and the wave operator is essentially self-adjoint. The other direction, ``complete implies essentially self-adjoint'', is not touched and stays open. In it ``complete'' cannot be replaced by ``almost every geodesic is complete'': we give closed Lorentzian manifolds of dimension $4$ and $5$ with this weaker property whose wave operators have infinite deficiency indices. All examples are torus bundles over the circle, on which the wave operator splits into Schr\"odinger operators on the line.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question}
+Let $X$ be a closed manifold with a smooth density, and let $P$ be a differential operator of degree $2$ on $X$ with smooth coefficients that is formally self-adjoint. $P$ is \emph{essentially self-adjoint}, or \emph{quantum complete}, if its closure from $\cinf(X)$ is self-adjoint. Let $p=p_2+p_1$ be the sum of its principal and its sub-principal symbol, a real function on $T^*X$. $P$ is \emph{classically complete} if every integral curve of the Hamiltonian vector field of $p$ is defined for all times. For the wave operator of a Lorentzian metric $p_1=0$, the integral curves project to the geodesics, and classical completeness is geodesic completeness.
+
+Yves Colin de Verdi\`ere and Corentin Le Bihan \cite{CL} ask how the two properties are related. They write: ``We will state a possible answer as the Conjecture 1.2. Let $P$ be a formally self-adjoint differential operator of degree $2$ on $\cinf(X)$ where $X$ is a closed smooth manifold equipped with a smooth density $|dx|$, classical and quantum completeness are equivalent.'' (This is the number in the journal; in version 2 of the arXiv text it is Conjecture 1.1.) The abstract says ``if and only if''. They prove the equivalence for operators of degree $2$ on the circle for which all zeros of the leading coefficient have finite order, for operators of degree $1$ on every closed manifold, and for the wave operators of generic and of conformally flat Lorentzian metrics on $2$-tori. For the circle Kouichi Taira \cite{T} proved such an equivalence, with the flow of the principal symbol, for pseudodifferential operators of real principal type of every order $\ge0$; there the conjecture is quoted for operators of real principal type on closed manifolds. The conjecture was the guide for this work: without it we would not have looked for the examples below. ``Extend to higher dimensional Lorentzian manifolds'' is one of the further questions in \cite[Section~6]{CL}.
+
+On the non-compact line the two properties are known not to be equivalent for operators $-d^2/ds^2+V$, as is recalled in \cite{CL}: see Jeffrey Rauch and Michael Reed \cite{RR} and the examples in \cite[Section~X.1]{RS}. A classical particle may reach infinity in finite time while the quantum particle is reflected again and again; and infinitely many high, thin barriers may stop the classical particle while the quantum particle tunnels. Theorems~\ref{open} and~\ref{almost}(b) below realise these two mechanisms on closed manifolds.
+
+\subsection{Results}
+\begin{theorem}\label{hom} There is a closed Lorentzian manifold of dimension $4$, a bundle of $3$-tori over the circle with a locally homogeneous metric, that has incomplete lightlike, timelike and spacelike geodesics and whose wave operator is essentially self-adjoint on the smooth functions.
+\end{theorem}
+
+\begin{theorem}\label{open} Let $M$ be the bundle of $2$-tori over the circle with monodromy $\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$. There is a smooth family $g_t$, $0\le t\le1$, of Lorentzian metrics on $M$ with the following properties. For every $t$ the covectors that belong to incomplete geodesics contain a non-empty open subset of $T^*M$, in which lightlike, timelike and spacelike covectors occur. For almost every $t$ the wave operator of $g_t$ is essentially self-adjoint on $\cinf(M)$.
+\end{theorem}
+
+Both remain true for products with flat circles. So the conjecture fails as printed in every dimension $\ge3$. Wave operators are of real principal type, so the restriction to such operators, as in \cite{T}, does not change this.
+
+\begin{theorem}\label{almost} There are closed Lorentzian manifolds for which the complete geodesics contain an open dense set of full measure in the cotangent bundle and both deficiency indices of the wave operator on the smooth functions are infinite:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] in dimension $5$, with a locally homogeneous metric;
+\item[(b)] in dimension $4$, on a bundle of $3$-tori over the circle. Here moreover every geodesic is complete whose momentum along the torus fibres is a real multiple of an element of the lattice $\Z^3$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The reason, and what stays open}
+On the torus bundles below the wave operator splits into operators $-d^2/ds^2+4\pi^2W_l(s)+V_0(s)$ on $\R$, with bounded $V_0$ and one $l\in\Z^n$ for each orbit of the monodromy. The geodesics satisfy $(s')^2/4+W_\eta(s)=E$ with the same function $W$, but with an arbitrary real momentum $\eta$. In Theorem~\ref{hom} the incomplete geodesics have momenta with $\eta_1=0$ and $\eta_2\ne0$. No lattice vector has this property, so no non-zero function in $L^2(M)$ is built from such momenta alone. In Theorem~\ref{open} the potential tends to $-\infty$ except at one point in each period, where, up to a constant, it has a zero of infinite order. A particle passes these points quickly. A wave is reflected there, more and more strongly along the sequence of zeros. In Theorem~\ref{almost}(b) thin barriers of growing height stop the particle, and the wave tunnels.
+
+We list what is not settled.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Does completeness of every integral curve of $p$ imply essential self-adjointness on closed manifolds?} We have no example against it. Both examples of Theorem~\ref{almost} have incomplete geodesics. In the locally homogeneous class of Section~\ref{sec:hom} the implication holds.
+\item \emph{Dimension $2$.} Nothing is said here beyond \cite{CL}.
+\item \emph{Stability.} The examples are special. In Theorem~\ref{hom} the incomplete geodesics lie in a hypersurface of $T^*M$. The proof of Theorem~\ref{open} uses a zero of infinite order and says nothing about the exceptional parameters. We do not know whether essential self-adjointness survives a small change of the metric. The equivalence may be true for generic metrics, as it is on $2$-tori \cite{CL}.
+\end{itemize}
+A closed Lorentzian manifold contains closed timelike curves, so none of the examples is a model of a physical spacetime. On several classes of non-compact spacetimes the wave operator is known to be essentially self-adjoint, and this is used to define functions of it and Feynman propagators \cite{DS,V,NT,DW}; geodesic completeness is not sufficient for it there, by an example of Wojciech Kami\'nski on $\R^4$ \cite{K}, and it is not necessary for it on the closed manifolds of Theorems~\ref{hom} and~\ref{open}.
+
+\subsection{Earlier work}
+Incomplete compact Lorentzian manifolds that are locally homogeneous are known since Robert Hermann \cite{H}; see also Mohammed Guediri and Jacques Lafontaine \cite{GL}. The splitting into operators on the line is known for the Laplace operator of a Riemannian metric on bundles of $2$-tori, by Alexey Bolsinov, Holger Dullin and Alexander Veselov \cite{BDV}. Spectra of wave operators on compact quotients of another solvable group were studied by Mathias Fischer and Ines Kath \cite{FK}, and essential self-adjointness on quotients of reductive homogeneous spaces by Fanny Kassel and Toshiyuki Kobayashi \cite{KK}.
+
+We searched for earlier examples on 26 December 2026: the three papers that zbMATH lists as citing \cite{CL}, namely \cite{T,NT2,DW}, in their arXiv form (\cite{T} and \cite{NT2} repeat the conjecture, \cite{DW} only refers to \cite{CL}); the later papers of Colin de Verdi\`ere (zbMATH) and of Taira (DataCite), by title; the titles of November and December 2026 in the sections math.AP, math.DG, math.SP, math-ph and gr-qc of the arXiv, those of Zenodo and other DataCite records since November 2026, and those of issues and pull requests in the public collection OpenRSI-Foundation/physics-commons and of public GitHub repositories, all by subject words. We found no example of this kind and no other statement that the conjecture is true or false in general. We did not search HAL, MathOverflow, ResearchGate, hexagonmath.org or Google Scholar, and we make no claim of priority.
+
+\section{Torus bundles over the circle}
+\subsection{The manifolds}
+Let $A\in SL(n,\Z)$, $n\ge2$, have $n$ distinct eigenvalues $\lambda_i=e^{\mu_i}>0$, $\lambda_i\ne1$, with eigenvectors $v_i\in\R^n$. Let $M_A$ be the quotient of $\R^n\times\R\ni(x,s)$ by
+\[(x,s)\sim(x+k,s)\ (k\in\Z^n),\qquad (x,s)\sim(Ax,s+1).\]
+It is a closed manifold of dimension $n+1$, a bundle of $n$-tori over the circle. Let $y_i$ be the coordinates of $x$ in the basis $v_i$. The forms $ds$, $\theta_i=e^{-\mu_is}dy_i$ and the vector fields $\partial_s$, $X_i=e^{\mu_is}\partial_{y_i}$ are invariant under $(x,s)\mapsto(Ax,s+1)$, which maps $y_i$ to $\lambda_iy_i$. So they live on $M_A$. For a symmetric invertible matrix $G=(g_{ij}(s))$ of smooth functions of period $1$ we consider the metric and its dual symbol
+\begin{equation}\label{metric}
+g=ds^2+\sum_{i,j}g_{ij}(s)\,\theta_i\theta_j,\qquad p=\sigma^2+W_\eta(s),\quad W_\eta(s)=\sum_{i,j}g^{ij}(s)\,h_ih_j,\quad h_i=e^{\mu_is}\eta_i .
+\end{equation}
+Here $\sigma$, $\eta_i$, $h_i$ are the values of a covector on $\partial_s$, $\partial_{y_i}$, $X_i$, and $(g^{ij})=G^{-1}$; $\sigma$ and $h_i$ are smooth functions on $T^*M_A$. Since $\det A=1$, we have $\sum\mu_i=0$, and the density of $g$ is a constant times $\varrho\,dx\,ds$ with $\varrho=|\det G|^{1/2}$, a smooth function of period $1$. The operator $T=-\sq$ has divergence form with real coefficients. So it is formally self-adjoint, $p_1=0$, and its symbol is $p$.
+
+On $\R^n\times\R$ the $\eta_i$ are constant along the integral curves of $p$, and
+\begin{equation}\label{class} s'=2\sigma,\qquad (s')^2=4\,(E-W_\eta(s)),\qquad p=E .\end{equation}
+If $G$ has exactly one negative eigenvalue, $g$ is Lorentzian, and $E=0$, $E<0$, $E>0$ are the lightlike, timelike and spacelike geodesics. While $s$ stays bounded, $\sigma$ is bounded by \eqref{class}, and the curve stays in a compact subset of $T^*M_A$. If $s$ is unbounded on a finite time interval, then so is $\sigma$. Hence an integral curve is complete if and only if $s$ is bounded on every finite time interval.
+
+\subsection{The modes}
+For $l\in\Z^n$ put $\eta_i(l)=l\cdot v_i$ and
+\begin{equation}\label{Tl} T_l=-\frac{d^2}{ds^2}+4\pi^2W_{\eta(l)}(s)+V_0(s),\qquad V_0=\varrho^{-1/2}(\varrho^{1/2})'' .\end{equation}
+No eigenvalue of $A$ is a root of unity, so all orbits of the transposed matrix $A^t$ on $\Z^n\setminus\{0\}$ are infinite. Choose one element $l_1,l_2,\dots$ in each of them. There are infinitely many orbits, since the greatest common divisor of the coordinates is constant on an orbit.
+
+\begin{lemma}\label{modes} The deficiency indices of $T$ on $\cinf(M_A)$ are $n_\pm(T)=\sum_jn_\pm(T_{l_j})$, where $T_{l_j}$ has the domain $\ccinf(\R)$. In particular $T$ is essentially self-adjoint if and only if every $T_{l_j}$ is.
+\end{lemma}
+\begin{proof}
+A function on $M_A$ is $f=\sum_{l\in\Z^n}f_l(s)e^{2\pi i\,l\cdot x}$, and $f(Ax,s+1)=f(x,s)$ means $f_{A^tl}(s)=f_l(s+1)$. Hence
+\[\int_0^1\sum_l|f_l|^2\varrho\,ds=\int_0^1|f_0|^2\varrho\,ds+\sum_j\int_\R|f_{l_j}|^2\varrho\,ds ,\]
+so with $w_l=\varrho^{1/2}f_l$ the space $L^2(M_A)$ is the orthogonal sum of $L^2(\R/\Z)$ and of one copy of $L^2(\R)$ for each $j$. Since $X_ie^{2\pi i\,l\cdot x}=2\pi i\,e^{\mu_is}(l\cdot v_i)e^{2\pi i\,l\cdot x}$, the operator $T$ acts on $w_{l_j}$ as $T_{l_j}$, and on $w_0$ as $-d^2/ds^2+V_0$ on the circle, which is essentially self-adjoint on $\cinf(\R/\Z)$.
+
+Let $D_0$ be the space of finite sums of modes with $w_0\in\cinf(\R/\Z)$ and $w_{l_j}\in\ccinf(\R)$. For $l=l_j$ such a mode is the function $\sum_{k\in\Z}f_l(s+k)e^{2\pi i\,((A^t)^kl)\cdot x}$, a locally finite sum, so $D_0\subset\cinf(M_A)$. We show that $T$ on $\cinf(M_A)$ and $T$ on $D_0$ have the same closure; this gives the lemma. Let $f\in\cinf(M_A)$ and $l=l_j$. Then $f_l(s+k)=f_{(A^t)^kl}(s)$ for $0\le s\le1$, and this function and its derivatives are $O(|(A^t)^kl|^{-N})$ for every $N$. We have $(A^t)^kl\cdot v_i=\lambda_i^k\,l\cdot v_i$. If $l\cdot v_i$ were $0$ for all $i$ with $\lambda_i>1$, the integer vectors $(A^t)^kl$, $k\ge0$, would be bounded and the orbit finite. So $|(A^t)^kl|$ grows exponentially for $k\to+\infty$, and in the same way for $k\to-\infty$. Therefore $w_l$ and its derivatives decrease faster than every exponential, while the coefficients of $T_l$ grow at most exponentially. With a cut-off $\chi\in\ccinf(\R)$, $\chi=1$ near $0$, we get $\chi(s/R)w_l\to w_l$ and $T_l(\chi(s/R)w_l)\to T_lw_l$ in $L^2(\R)$ for $R\to\infty$. Since $f$ and $Tf$ are in $L^2$, the partial sums over $j$ converge too. So $f$ is in the domain of the closure of $T$ on $D_0$.
+\end{proof}
+
+\subsection{Operators on the line}
+Let $V\in\cinf(\R)$ be real. The operator $-d^2/ds^2+V$ is in the \emph{limit circle case} at $+\infty$ if all solutions of $-y''+Vy=Ey$ are square integrable near $+\infty$, for one $E\in\C$ or, equivalently, for all $E\in\C$; otherwise it is in the \emph{limit point case}. The same is defined at $-\infty$. Both deficiency indices on $\ccinf(\R)$ are equal to the number of ends in the limit circle case \cite[Section~X.1]{RS}. If $V$ is bounded below near an end, this end is in the limit point case: for a real $E<\inf V$ a solution that is positive and increasing towards the end at one point stays so.
+
+We use the following variables for solutions of $y''+Q^2y=0$ on intervals where $Q>0$ is smooth:
+\begin{equation}\label{flux} v=\bigl(Q^{1/2}y,\ Q^{-1/2}y'\bigr)=r\,(\sin\vartheta,\cos\vartheta).\end{equation}
+The linear map $v(a)\mapsto v(b)$ is called the \emph{transfer matrix} from $a$ to $b$. It has determinant $1$, because the Wronskian is constant.
+
+\begin{lemma}\label{wkb} Let $\delta=|Q'|/(2Q^2)$ and $\mathcal E=\int_a^b|Q^{-1/2}(Q^{-1/2})''|\,ds$. The transfer matrix from $a$ to $b$ and its inverse are bounded by a constant that depends only on upper bounds for $\mathcal E$, $\delta(a)$, $\delta(b)$. If these three numbers are at most $\eps\le1$, then the transfer matrix is, up to an error $O(\eps)$, the map $\vartheta\mapsto\vartheta+\int_a^bQ\,ds$, a rotation.
+\end{lemma}
+\begin{proof}
+Let $z=Q^{1/2}y$ and $d\tau=Q\,ds$. Then $z_{\tau\tau}+(1+q)z=0$ with $q=Q^{-3/2}(Q^{-1/2})''$ and $\int|q|\,d\tau=\mathcal E$. So the map $(z,z_\tau)(a)\mapsto(z,z_\tau)(b)$ is this rotation up to an error of norm $\le e^{\mathcal E}-1$, by Gronwall's inequality. Finally $z_\tau=Q^{-1/2}y'+\frac{Q'}{2Q^2}z$.
+\end{proof}
+
+\section{Locally homogeneous metrics}\label{sec:hom}
+\begin{proposition}\label{prop} Let $\mu_1>\dots>\mu_n$, let the characteristic polynomial of $A$ be irreducible over $\Q$, let $e_i\in\{1,-1\}$ and $g=ds^2+\sum_ie_i\theta_i^2$ on $M_A$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] $g$ is geodesically complete if and only if all $e_i=1$.
+\item[(b)] The wave operator is essentially self-adjoint on $\cinf(M_A)$ if and only if $e_1=e_n=1$. Otherwise both deficiency indices are infinite.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Now $W_\eta=\sum_ie_ie^{2\mu_is}\eta_i^2$ and $V_0=0$. (a) If all $e_i=1$, then $W_\eta\ge0$, so $\sigma^2\le E$, and all geodesics are complete. Let $e_i=-1$. Take $\eta_i=c\ne0$ and all other $\eta_j=0$. Then
+\begin{equation}\label{blow} (s')^2=4\,(E+c^2e^{2\mu_is}),\end{equation}
+and for every $E$ there are solutions that move in the direction in which $\mu_is$ increases. They reach infinity in finite time. For $E=0$ this is seen from $|(e^{-\mu_is})'|=2|\mu_ic|$.
+
+(b) For $l\in\Z^n\setminus\{0\}$ all $l\cdot v_i$ are different from $0$: the space $\{l\in\Q^n:l\cdot v_i=0\}$ is invariant under $A^t$ and not equal to $\Q^n$, so it is $0$, because the characteristic polynomial is irreducible. Hence at $+\infty$ the term with $\mu_1>0$ dominates $W_{\eta(l)}$, and at $-\infty$ the term with $\mu_n<0$. If $e_1=1$, the potential tends to $+\infty$ at $+\infty$: limit point case. If $e_1=-1$, put $Q^2=-4\pi^2W_{\eta(l)}$ for large $s$. Then $Q=ce^{\mu_1s}(1+O(e^{-ds}))$ with some $c,d>0$, also for the derivatives, and $\delta$ and the integrand of $\mathcal E$ in Lemma~\ref{wkb} are $O(e^{-\mu_1s})$. So $r$ is bounded for every solution, $y^2\le r^2/Q$ is integrable, and we have the limit circle case. The same holds at $-\infty$ with $e_n$. Now use Lemma~\ref{modes}; there are infinitely many orbits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hom}]
+Let $n=3$ and
+\[A=\begin{pmatrix}0&0&1\\1&0&-6\\0&1&5\end{pmatrix},\qquad \det(x-A)=x^3-5x^2+6x-1 .\]
+The polynomial has the values $-1,1,-1,7$ at $0,1,2,4$. So $\lambda_1>2>\lambda_2>1>\lambda_3>0$ (approximately $3.247$, $1.555$, $0.198$). It has no rational root, since its values at $1$ and $-1$ are $1$ and $-13$, and so it is irreducible. Take the signs $(e_1,e_2,e_3)=(1,-1,1)$, that is,
+\[g=ds^2+e^{-2\mu_1s}dy_1^2-e^{-2\mu_2s}dy_2^2+e^{-2\mu_3s}dy_3^2,\qquad \mu_1>\mu_2>0>\mu_3 .\]
+This is a Lorentzian metric. By \eqref{blow} there are incomplete geodesics with $E=0$, $E<0$ and $E>0$. By Proposition~\ref{prop}(b) the wave operator is essentially self-adjoint. $M_A$ is the quotient of the solvable group $\R^3\rtimes\R$, in which $s$ acts on $\R^3$ by $A^s$, by the lattice $\Z^3\rtimes\Z$, and $ds$, $\theta_i$ are invariant under left translations of the group. So $g$ is locally homogeneous.
+\end{proof}
+The essential point is that $W_{\eta(l)}\to+\infty$ at both ends for every lattice vector $l\ne0$, although not uniformly in $l$. No uniformity is needed. If $h_1\ne0$, then $W_\eta$ is bounded below and the geodesic is complete. So all incomplete geodesics lie in the hypersurface $h_1=0$ of $T^*M_A$.
+
+\begin{proof}[Proof of Theorem~\ref{almost}(a)]
+Let $B=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, with eigenvalues $e^{\pm\mu}$, $e^\mu=(3+\sqrt5)/2$, and let $A=B^2\oplus B\in SL(4,\Z)$. Its exponents are $2\mu,\mu,-\mu,-2\mu$. We give them in this order the signs $(1,-1,1,1)$. If $\eta_1\ne0$, then $W_\eta$ is bounded below, and the geodesic is complete; this is an open dense set of full measure. Let $l=(0,l'')$ with $0\ne l''\in\Z^2$. Then $\eta_1(l)=\eta_4(l)=0$ and $W_{\eta(l)}=-c^2e^{2\mu s}+c'^2e^{-2\mu s}$ with $c,c'\ne0$, because the eigenvectors of $B$ have irrational slope. As in the proof of Proposition~\ref{prop} we have the limit circle case at $+\infty$ and the limit point case at $-\infty$, so $T_l$ has the indices $(1,1)$. There are infinitely many orbits of such $l$.
+\end{proof}
+
+\section{An open set of incomplete geodesics}
+In this section we prove Theorem~\ref{open}. Let $n=2$, $A=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, $\lambda=e^\mu=(3+\sqrt5)/2$, $\mu_1=\mu$, $\mu_2=-\mu$. For a smooth function $f\ge0$ of period $1$ let
+\begin{equation}\label{gf} g=ds^2+2\,\theta_1\theta_2+f(s)\,\theta_2^2,\qquad p=\sigma^2-f(s)\,h_1^2+2h_1h_2 .\end{equation}
+The determinant of $G$ is $-1$, so $g$ is Lorentzian and $\varrho=1$, $V_0=0$.
+
+\emph{Choice of $f$.} Let $\psi_0\in\cinf((0,1))$ be positive with $\psi_0(x)=\exp(-x^{-1/2})$ for $0<x\le\frac18$ and $\psi_0(1-x)=\psi_0(x)$. Let $b\in\ccinf((\frac14,\frac34))$, $b\ge0$, $b\not\equiv0$, and $\psi_t=\psi_0+tb$. Put $f_t(k+x)=e^{-2\mu x}\psi_t(x)^2$ for $k\in\Z$, $0<x<1$, and $f_t(k)=0$. This is smooth in $(s,t)$, since all derivatives vanish at the integers. Let $g_t$ be the metric \eqref{gf} with $f=f_t$. With $h_1=e^{\mu s}\eta_1$ we get
+\begin{equation}\label{f} f_t\,h_1^2=\lambda^{2k}\psi_t(x)^2\,\eta_1^2\qquad\text{at }s=k+x,\ 0<x<1 .\end{equation}
+
+\emph{The geodesics.} Consider the open set of covectors with $h_1\ne0$ and $\sigma^2>f_t(s)h_1^2$. Along the geodesic $h_1h_2=\eta_1\eta_2$ is constant, so $E'=E-2h_1h_2=\sigma^2-f_th_1^2>0$ is constant too, and $(s')^2=4(E'+f_th_1^2)$. So $s$ is monotone. In the time direction in which it increases, the time from $s=0$ to $s=+\infty$ is by \eqref{f} at most
+\[C\int_0^1\sum_{k\ge0}\min\Bigl(1,\frac{\lambda^{-k}}{\psi_t(x)}\Bigr)dx\ \le\ C'\int_0^1\Bigl(1+\bigl|\ln\psi_t(x)\bigr|\Bigr)dx\ <\ \infty ,\]
+because $|\ln\psi_t(x)|=x^{-1/2}$ near $0$, and the same near $1$. So these geodesics are incomplete. For given $\sigma$ and $h_1$ the value $E=\sigma^2-f_th_1^2+2h_1h_2$ takes every sign when $h_2$ varies.
+
+\emph{The modes.} Let $0\ne l\in\Z^2$. Then $l\cdot v_1\ne0$. Let $\kappa=2\pi|l\cdot v_1|$. By \eqref{Tl} and \eqref{gf}
+\[T_l=-\frac{d^2}{ds^2}-\kappa^2f_t(s)e^{2\mu s}+c_l,\qquad c_l=8\pi^2(l\cdot v_1)(l\cdot v_2).\]
+The potential is bounded for $s\to-\infty$: limit point case. At $+\infty$ we study $T_ly=c_ly$, that is,
+\[y''+Q^2y=0,\qquad Q(k+x)=\Lambda_k\psi_t(x)\ (0<x<1),\qquad \Lambda_k=\kappa\lambda^k .\]
+Let $y_t$ be the solution with $y_t(0)=0$, $y_t'(0)=1$. We show: \emph{for almost every $t\in[0,1]$, $y_t$ is not square integrable near $+\infty$.} Then $T_l$ is in the limit point case at $+\infty$ for almost every $t$. The set of $t$ depends on $l$, but there are only countably many $l$, so for almost every $t$ all $T_l$ are essentially self-adjoint, and Lemma~\ref{modes} gives the theorem. In the proof $c$, $C$, $C'$ are positive constants that may depend on $l$, but not on $k$ or $t$. We use the variables \eqref{flux} away from the integers.
+
+\begin{lemma}[one zero of $f$]\label{barrier} Let $N_k$ be the transfer matrix from $k-\frac14$ to $k+\frac14$. It does not depend on $t$, and $\|N_k\|\ge c\ln\Lambda_k$ for large $k$.
+\end{lemma}
+\begin{proof}
+It does not depend on $t$ because $b=0$ on $(0,\frac14]\cup[\frac34,1)$. Write $x=s-k$. Then $Q=\Lambda\exp(-x^{-1/2})$ for $0<x\le\frac18$ and $Q=(\Lambda/\lambda)\exp(-|x|^{-1/2})$ for $-\frac18\le x<0$, with $\Lambda=\Lambda_k$. Let $a,a'>0$ be the solutions of $Q(a)=\half a^{-3/2}$, $Q(-a')=\half a'^{-3/2}$. They tend to $0$ for $\Lambda\to\infty$, and $a^{-1/2}$, $a'^{-1/2}$ are $\ln\Lambda+O(\ln\ln\Lambda)$.
+
+(i) \emph{From $a$ to $\frac14$.} On $(0,\frac18]$ we have $|Q^{-1/2}(Q^{-1/2})''|\le C\Lambda^{-1}x^{-3}\exp(x^{-1/2})$. Since the derivative of $\exp(x^{-1/2})$ is $-\half x^{-3/2}\exp(x^{-1/2})$, the integral from $a$ to $\frac18$ is at most $2C\Lambda^{-1}a^{-3/2}\exp(a^{-1/2})=2Ca^{-3/2}/Q(a)=4C$. The part from $\frac18$ to $\frac14$ is $O(1/\Lambda)$. Moreover $Q'/(2Q^2)$ is $\half$ at $a$ and $O(1/\Lambda)$ at $\frac14$. By Lemma~\ref{wkb} the transfer matrix from $a$ to $\frac14$ and its inverse are bounded independently of $\Lambda$. The same holds from $-\frac14$ to $-a'$.
+
+(ii) \emph{From $-a'$ to $a$.} Since $x^{-1/2}$ is convex, $Q(x)\le Q(a)\exp(-\half a^{-3/2}(a-x))$ on $(0,a)$. Hence
+\[\int_0^aQ^2\,(a-x)\,dx\le Q(a)^2a^3=\frac14,\qquad\text{and in the same way}\quad \int_{-a'}^0Q^2\,(x+a')\,dx\le\frac14 .\]
+Let $y$ be the solution of $y''+Q^2y=0$ with $y(-a')=0$, $y'(-a')=1$. As long as $y\ge0$ it is concave, so $y(x)\le x+a'$, and
+\[y(x)=x+a'-\int_{-a'}^xQ(u)^2y(u)(x-u)\,du\ \ge\ (x+a')\bigl(1-\tfrac14-\tfrac14\bigr)\qquad(-a'\le x\le a),\]
+where we used $x-u\le x+a'$ for $u<0$, and $u+a'\le x+a'$, $x-u\le a-u$ for $u>0$. So $y$ stays positive and $y(a)\ge\half(a+a')$. In the variables \eqref{flux}
+\[\frac{|v(a)|^2}{|v(-a')|^2}\ \ge\ Q(a)\,y(a)^2\,Q(-a')\ \ge\ \tfrac1{16}(aa')^{-3/2}(a+a')^2\ \ge\ \tfrac14(aa')^{-1/2}\ \ge\ c\,(\ln\Lambda)^2 .\]
+With (i) the lemma follows.
+\end{proof}
+
+Let $s_k=k+\frac34$, and let $r_k(t)$, $\vartheta_k(t)$ be the polar coordinates \eqref{flux} of the solution $y_t$ at $s_k$, with $\vartheta_k$ continuous in $t$. On $[k+\frac14,k+\frac34]$ the function $Q$ is $\Lambda_k$ times a smooth function $\psi_t$ that is bounded below, so by Lemma~\ref{wkb} the transfer matrices inside this interval are rotations by $\int Q$ up to $O(1/\Lambda_k)$, uniformly in $t$.
+
+\begin{lemma}[the phase at $s_k$]\label{phase} There are $k_0$ and $C$ such that for $k\ge k_0$ and every $\varphi\in\R$
+\[\int_0^1\bigl|\ln|\sin(\vartheta_k(t)-\varphi)|\bigr|\,dt\le C .\]
+\end{lemma}
+\begin{proof}
+We show $\vartheta_k'(t)\ge c\Lambda_k$ and $\vartheta_k(1)-\vartheta_k(0)\le C\Lambda_k$. Then the set of $t$ with $|\sin(\vartheta_k(t)-\varphi)|<e^{-u}$, $u\ge0$, is a union of at most $C'\Lambda_k$ intervals of length at most $C'e^{-u}/\Lambda_k$, so its measure is at most $\min(1,C'^2e^{-u})$, and integration over $u$ gives the claim.
+
+\emph{Lower bound.} The function $w=\partial_ty_t$ solves $w''+Q^2w=-\partial_t(Q^2)y_t$ with $w(0)=w'(0)=0$. So $(wy_t'-y_tw')'=\partial_t(Q^2)y_t^2$. Since $Q(s_k)$ does not depend on $t$, \eqref{flux} gives
+\[\vartheta_k'(t)=\frac{wy_t'-y_tw'}{r_k^2}\Big|_{s_k}=\frac1{r_k^2}\int_0^{s_k}\partial_t(Q^2)\,y_t^2\,ds .\]
+The integrand is $\ge0$. On the last interval $[k+\frac14,k+\frac34]$ we have $\partial_t(Q^2)=2\Lambda_k^2\psi_tb$ and $y_t^2=r^2\sin^2\vartheta/(\Lambda_k\psi_t)$. There $r=r_k(1+O(1/\Lambda_k))$, and $\vartheta$ is a constant plus $\int Q$ up to $O(1/\Lambda_k)$. So this interval contributes $2\Lambda_k\int b\sin^2\vartheta\,dx+O(1)=\Lambda_k\int b\,dx+O(1)$, because $\int b\cos2\vartheta\,dx=O(1/\Lambda_k)$ by integration by parts.
+
+\emph{Upper bound.} $\vartheta_k(t)$ is increasing in $t$. It takes a value in $\pi\Z$ exactly when $y_t(s_k)=0$. The zeros of $y_t$ are simple and move continuously with $t$. None can enter at $s=0$, where the data are fixed. So each of these $t$ belongs to a zero that enters $(0,s_k]$ at $s_k$ and stays, and $\vartheta_k(1)-\vartheta_k(0)\le\pi(1+\text{number of zeros of }y_1\text{ in }(0,s_k])$. By Sturm's theorem this number is at most $\sum_{0\le m\le k}(1+\Lambda_m\max\psi_1/\pi)\le C\Lambda_k$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{open}]
+A matrix $N$ with $\det N=1$ satisfies $|Nv|\ge\|N\|\,|v|\,|\sin(\vartheta-\varphi)|$, where $\vartheta$ is the angle of $v$ and $\varphi$ the angle of the direction that $N$ contracts most. Let $\varphi_{k+1}$ be this angle for $N_{k+1}$. The matrix $N_{k+1}$ starts at $k+\frac34=s_k$ and does not depend on $t$. So
+\[\ln r_{k+1}(t)\ \ge\ \ln r_k(t)+\ln\|N_{k+1}\|-\bigl|\ln|\sin(\vartheta_k(t)-\varphi_{k+1})|\bigr|-\frac C{\Lambda_k}\qquad(k\ge k_0).\]
+Let $J_K=\sum_{k_0<k\le K}\ln\|N_k\|$. By Lemma~\ref{barrier} $\|N_k\|\ge ck$ for large $k$, so $J_K\ge\half K\ln K$ for large $K$. By Lemma~\ref{phase} and Chebyshev's inequality the set of $t$ for which the sum of the logarithmic terms up to $K$ exceeds $J_K/2$ has measure at most $2CK/J_K\le4C/\ln K$. For $K=2^{2^m}$, $m=1,2,\dots$, this is summable. By the Borel--Cantelli lemma, for almost every $t$ and all large $m$
+\[r_K(t)^2\ \ge\ c\,r_{k_0}(t)^2\,e^{J_K}\ \ge\ c\,r_{k_0}(t)^2K^{K/2},\qquad K=2^{2^m} ,\]
+and $r_{k_0}(t)>0$. On the other hand, since $r$ is almost constant on $[K+\frac14,K+\frac34]$ and $\vartheta$ increases there like $\int Q$,
+\[\int_{K+1/4}^{K+3/4}y_t^2\,ds=\int_{K+1/4}^{K+3/4}\frac{r^2\sin^2\vartheta}{Q}\,ds\ \ge\ c\,\frac{r_K(t)^2}{\Lambda_K},\qquad\text{and}\qquad \frac{K^{K/2}}{\Lambda_K}=\frac{K^{K/2}}{\kappa\lambda^K}\longrightarrow\infty .\]
+So $y_t$ is not square integrable.
+\end{proof}
+\begin{remark} For products with flat circles $p$ and the operators $T_l$ change by a constant in each mode, so Theorems~\ref{hom} and~\ref{open} hold for them too. The exponent $\half$ in $\exp(-x^{-1/2})$ can be any number in $(0,1)$. If $f$ has no zeros, all $T_l$, $l\ne0$, are in the limit circle case at $+\infty$.
+\end{remark}
+
+\section{Dimension four, and rational momenta}
+In this section we prove Theorem~\ref{almost}(b). Let
+\[A=\begin{pmatrix}0&0&1\\1&0&-26\\0&1&13\end{pmatrix},\qquad \det(x-A)=x^3-13x^2+26x-1 .\]
+The polynomial has the values $-1,13,7,-13,-41,43$ at $0,1,2,3,10,11$. So $0<\lambda_3<1$, $2<\lambda_2<3$, $10<\lambda_1<11$. It has no rational root and is irreducible. We shall need
+\begin{equation}\label{ineq}\lambda_2^2<9<\lambda_1,\qquad (1+\sqrt2)^2=3+\sqrt8<6<\lambda_1 .\end{equation}
+Let $f(s)=\sin^2(\pi s)$. We take the metric
+\[g=ds^2+\theta_2^2+\frac{-\theta_1^2+2\theta_1\theta_3+f\,\theta_3^2}{1+f},\qquad p=\sigma^2-f\,h_1^2+h_2^2+2h_1h_3+h_3^2 .\]
+The matrix $\left(\begin{smallmatrix}-f&1\\1&1\end{smallmatrix}\right)$ of $p$ in the variables $h_1,h_3$ has the determinant $-(1+f)<0$, so $g$ is a smooth Lorentzian metric on $M_A$. Since $\mu_1+\mu_3=-\mu_2$,
+\begin{equation}\label{WD} W_\eta=-f(s)e^{2\mu_1s}\eta_1^2+e^{2\mu_2s}\eta_2^2+2e^{-\mu_2s}\eta_1\eta_3+e^{2\mu_3s}\eta_3^2 .\end{equation}
+
+\emph{The geodesics with $\eta_2\ne0$ are complete.} At integers $s=k\to+\infty$ the leading term in \eqref{WD} vanishes and $W_\eta(k)\to+\infty$. By \eqref{class} a geodesic with given $E$ cannot pass the point $s=k$ if $k$ is large, so $s$ is bounded above. For $s\to-\infty$: if $\eta_3\ne0$, the last term dominates, because $2|\mu_3|=2(\mu_1+\mu_2)>\mu_2$, so $W_\eta\to+\infty$ and $s$ is bounded below. If $\eta_3=0$, $W_\eta$ is bounded on $(-\infty,0]$, so $\sigma$ is bounded there and $s$ does not reach $-\infty$ in finite time. The condition $\eta_2\ne0$, or $h_2\ne0$, defines an open dense subset of full measure of $T^*M_A$. It contains all covectors for which $(\eta_i)$ is a non-zero multiple of $(l\cdot v_i)$ with $0\ne l\in\Z^3$, as in the proof of Proposition~\ref{prop}. For $\eta=0$ the geodesic is complete as well.
+
+\emph{The modes.} Let $0\ne l\in\Z^3$, $\eta=\eta(l)$; all $\eta_i\ne0$. At $-\infty$ the potential in \eqref{Tl} tends to $+\infty$: limit point case. We show the limit circle case at $+\infty$. Then all $T_l$ have the indices $(1,1)$, and Lemma~\ref{modes} finishes the proof. The equation $T_ly=0$ is $y''+qy=0$, and for $s=k+x$, $|x|\le\half$, we have by \eqref{WD}
+\begin{equation}\label{q} q=L_k^2F(x)+\eps_k(x),\quad F(x)=\pi^{-2}\sin^2(\pi x)\,e^{2\mu_1x},\quad L_k=2\pi^2|\eta_1|\lambda_1^k,\quad \|\eps_k\|_{C^2}=O(\lambda_2^{2k})=o(L_k).\end{equation}
+Here we used \eqref{ineq}. Note that $F(x)=x^2(1+O(x))$, and that $q>0$ for $|x|\ge L_k^{-1/2}$ and large $k$. For such $x$ we use \eqref{flux} with $Q=q^{1/2}$.
+
+\begin{lemma}[one cell]\label{cell} Let $N_k$ be the transfer matrix from $k-\half$ to $k+\half$. Then $\|N_k\|\to1+\sqrt2$ for $k\to\infty$. For every solution, with $r$ its value \eqref{flux} at $k-\half$, we have $\int_{k-1/2}^{k+1/2}y^2ds\le Cr^2L_k^{-1}\ln L_k$ for large $k$, with $C$ independent of $k$.
+\end{lemma}
+\begin{proof}
+Write $L=L_k$. Let $R\ge1$ be fixed. \emph{Outer part}, $RL^{-1/2}\le|x|\le\half$. By \eqref{q} $q\ge cL^2x^2$, $|q'/q|\le C/|x|$, $|q''/q|\le C/x^2$ for large $k$, with $C$ independent of $R$ and $k$. Since
+\[Q^{-1/2}(Q^{-1/2})''=q^{-1/2}\Bigl(\frac5{16}\Bigl(\frac{q'}q\Bigr)^2-\frac14\,\frac{q''}q\Bigr),\]
+the integral $\mathcal E$ of Lemma~\ref{wkb} is at most $C\int_{RL^{-1/2}}^\infty L^{-1}x^{-3}dx=O(R^{-2})$ on each side. At $|x|=RL^{-1/2}$ also $\delta=O(R^{-2})$, and at $|x|=\half$ it is $O(1/L)$. So for large $k$ the two outer transfer matrices are rotations up to $O(R^{-2})$.
+
+\emph{Inner part.} Let $\xi=L^{1/2}x$, $|\xi|\le R$. The equation becomes $y_{\xi\xi}+(\xi^2+o(1))y=0$, uniformly for $k\to\infty$. At $|\xi|=R$ the variables \eqref{flux} are, up to the common factor $L^{1/4}$ and $o(1)$, equal to $(|\xi|^{1/2}y,|\xi|^{-1/2}y_\xi)$. So the inner transfer matrix tends to the transfer matrix $B_R$ from $-R$ to $R$ of $y_{\xi\xi}+\xi^2y=0$. The solutions of this equation are spanned by the even function $|\xi|^{1/2}J_{-1/4}(\xi^2/2)$ and the odd function $\operatorname{sgn}(\xi)|\xi|^{1/2}J_{1/4}(\xi^2/2)$ \cite[\S10.13]{DLMF}. By the asymptotics of the Bessel functions \cite[\S10.17]{DLMF}, for $\xi\to+\infty$ their variables \eqref{flux} are, up to the factor $2/\sqrt\pi$ and $o(1)$,
+\[(\cos\alpha,-\sin\alpha),\quad(\cos\beta,-\sin\beta),\qquad \alpha=\tfrac{\xi^2}2-\tfrac\pi8,\quad\beta=\tfrac{\xi^2}2-\tfrac{3\pi}8,\]
+and at $-\xi$ they are $(\cos\alpha,\sin\alpha)$ and $(-\cos\beta,-\sin\beta)$. So $B_R$ maps, up to $o(1)$ for $R\to\infty$, two unit vectors that enclose the angle $\frac{3\pi}4$ to two unit vectors that enclose the angle $\alpha-\beta=\frac\pi4$. It maps the sum of the two vectors to the sum and the difference to the difference, and sum and difference are orthogonal on both sides. Hence its singular values tend to $\cot\frac\pi8=1+\sqrt2$ and $\tan\frac\pi8$. Now let $k\to\infty$ and then $R\to\infty$.
+
+\emph{The integral.} With $R=1$ the above shows $|v|\le Cr$ for $L^{-1/2}\le|x|\le\half$. So $y^2\le C^2r^2/Q\le C'r^2/(L|x|)$ there. For $|x|\le L^{-1/2}$ we have $y^2\le Cr^2L^{-1/2}$. Integrate.
+\end{proof}
+By \eqref{ineq} we can choose $\Gamma>1+\sqrt2$ with $\Gamma^2<\lambda_1$. By Lemma~\ref{cell} every solution has $r\le C\Gamma^k$ at $s=k-\half$, and
+\[\int_0^\infty y^2ds\ \le\ C+C\sum_{k\ge1}\Gamma^{2k}\,L_k^{-1}(1+|\ln L_k|)\ \le\ C+C'\sum_{k\ge1} k\,(\Gamma^2/\lambda_1)^k\ <\ \infty .\]
+So all solutions are square integrable near $+\infty$: limit circle case. This proves Theorem~\ref{almost}(b). \qed
+
+\medskip
+Geodesics with $\eta_2=0$, $\eta_1\ne0$ and $E>0$ exist that are incomplete: for large $s$ they pass all barriers in a finite total time. So this example does not contradict ``complete implies essentially self-adjoint''.
+
+\section*{Program and assistance}
+The proofs do not use a computer. A small program, \texttt{programs/examples.py} in the repository \url{https://github.com/arhancanli/quantavane-classical-quantum-completeness}, checks with exact integers the characteristic polynomials, the eigenvectors and the relation $((A^t)^kl)\cdot v_i=\lambda_i^k\,l\cdot v_i$ behind Lemma~\ref{modes}, and illustrates numerically one mode of Theorem~\ref{hom} and the norms in Lemmas~\ref{barrier} and~\ref{cell}.
+
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{BDV} A.~V.~Bolsinov, H.~R.~Dullin, A.~P.~Veselov, Spectra of Sol-manifolds: arithmetic and quantum monodromy, Commun.\ Math.\ Phys.\ 264 (2006) 583--611, arXiv:math-ph/0503046.
+\bibitem{CL} Y.~Colin de Verdi\`ere, C.~Le Bihan, On essential-selfadjointness of differential operators on closed manifolds, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) 31 (2022) 1287--1302, arXiv:2004.06937.
+\bibitem{DW} N.~V.~Dang, M.~Wrochna, Complex powers of the wave operator and the spectral action on Lorentzian scattering spaces, J.\ Eur.\ Math.\ Soc.\ 27 (2025) 971--1054, arXiv:2012.00712.
+\bibitem{DS} J.~Derezi\'nski, D.~Siemssen, Feynman propagators on static spacetimes, Rev.\ Math.\ Phys.\ 30 (2018) 1850006.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 10, \url{https://dlmf.nist.gov/10}.
+\bibitem{FK} M.~Fischer, I.~Kath, Spectra of compact quotients of the oscillator group, SIGMA 17 (2021) 051, arXiv:1912.00050.
+\bibitem{GL} M.~Guediri, J.~Lafontaine, Sur la compl\'etude des vari\'et\'es pseudo-riemanniennes, J.\ Geom.\ Phys.\ 15 (1995) 150--158.
+\bibitem{H} R.~Hermann, An incomplete compact homogeneous Lorentz metric, J.\ Math.\ Mech.\ 13 (1964) 497--501.
+\bibitem{K} W.~Kami\'nski, Non-self-adjointness of the Klein--Gordon operator on a globally hyperbolic and geodesically complete manifold: an example, Ann.\ Henri Poincar\'e 23 (2022) 4409--4427, arXiv:1904.03691.
+\bibitem{KK} F.~Kassel, T.~Kobayashi, Spectral analysis on standard locally homogeneous spaces, Lecture Notes in Mathematics 2367, Springer 2025, arXiv:1912.12601.
+\bibitem{NT} S.~Nakamura, K.~Taira, Essential self-adjointness of real principal type operators, Ann.\ Henri Lebesgue 4 (2021) 1035--1059, arXiv:1912.05711.
+\bibitem{NT2} S.~Nakamura, K.~Taira, A remark on the essential self-adjointness for Klein--Gordon-type operators, Ann.\ Henri Poincar\'e 24 (2023) 2587--2605, arXiv:2202.13499.
+\bibitem{RR} J.~Rauch, M.~Reed, Two examples illustrating the differences between classical and quantum mechanics, Commun.\ Math.\ Phys.\ 29 (1973) 105--111.
+\bibitem{RS} M.~Reed, B.~Simon, Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness, Academic Press 1975.
+\bibitem{T} K.~Taira, Equivalence of classical and quantum completeness for real principal type operators on the circle, Trans.\ Amer.\ Math.\ Soc.\ 379 (2026) 4809--4841, arXiv:2004.07547.
+\bibitem{V} A.~Vasy, Essential self-adjointness of the wave operator and the limiting absorption principle on Lorentzian scattering spaces, J.\ Spectr.\ Theory 10 (2020) 439--461, arXiv:1712.09650.
+\end{thebibliography}
+\end{document}
