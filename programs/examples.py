@@ -1,5 +1,5 @@
-"""Checks for "Classical and quantum completeness are not equivalent on closed manifolds" (A. Canli, version 1.0).
-Part 1 uses exact integers and fractions only. Part 2 is a numerical illustration in floating point. The proofs of the paper do not use it.
+"""Checks for Sections 2 to 4 of "Classical and quantum completeness on closed manifolds: neither implies the other"
+(A. Canli, version 2.0). See transfer.py for Sections 5 and 6. Part 1 uses exact integers and fractions only. Part 2 is a numerical illustration in floating point. The proofs of the paper do not use it.
 Python 3.9 or newer, standard library only."""
 import math, random, sys
 from fractions import Fraction as Fr
@@ -31,8 +31,8 @@ def reduce3(p, t, u):                  # p = [p0, p1, ...] modulo x^3 = t x^2 - 
 def transpose(A): return [list(r) for r in zip(*A)]
 def apply(A, l): return [sum(a * b for a, b in zip(r, l)) for r in A]
 
-T1, T3 = companion(5, 6), companion(13, 26)
-for name, A, t, u, br in (("Theorem 1", T1, 5, 6, [(0, 1), (1, 2), (2, 4)]), ("Theorem 3(b)", T3, 13, 26, [(0, 1), (2, 3), (10, 11)])):
+T1 = companion(5, 6)
+for name, A, t, u, br in (("Theorem 1", T1, 5, 6, [(0, 1), (1, 2), (2, 4)]),):
     c = charpoly(A)
     check(f"{name}: characteristic polynomial x^3-{t}x^2+{u}x-1, determinant 1", c == [1, -t, u, -1])
     check(f"{name}: one root in each of the intervals {br}", all(val(c, a) * val(c, b) < 0 for a, b in br))
@@ -64,18 +64,15 @@ for name, A, t, u, br in (("Theorem 1", T1, 5, 6, [(0, 1), (1, 2), (2, 4)]), ("T
     for a, q in zip(A[2], v):
         for i, b in enumerate(q): w[i] += a * b
     check(f"{name}: control, a changed vector is not an eigenvector", reduce3(w, t, u) != reduce3([0] + v[2], t, u))
-check("Theorem 3(b): the matrix is conjugate to the square of the first one over Q (same irreducible polynomial)", charpoly(matmul(T1, T1)) == charpoly(T3))
-check("Theorem 3(b): lambda_2^2 < 9 < 10 < lambda_1 and (1+sqrt 2)^2 = 3+sqrt 8 < 6 < lambda_1", 3 * 3 < 10 and 8 < 9)
-check("Theorems 2 and 3(a): [[2,1],[1,1]] has polynomial x^2-3x+1, discriminant 5 is not a square", charpoly([[2, 1], [1, 1]]) == [1, -3, 1])
+check("Theorem 2 and Proposition 10: [[2,1],[1,1]] has polynomial x^2-3x+1, discriminant 5 is not a square", charpoly([[2, 1], [1, 1]]) == [1, -3, 1])
 B = [[5, 3, 0, 0], [3, 2, 0, 0], [0, 0, 2, 1], [0, 0, 1, 1]]
-check("Theorem 3(a): the first block is the square of the second", matmul([[2, 1], [1, 1]], [[2, 1], [1, 1]]) == [r[:2] for r in B[:2]])
+check("Proposition 10: the first block is the square of the second", matmul([[2, 1], [1, 1]], [[2, 1], [1, 1]]) == [r[:2] for r in B[:2]])
 def inv2(m): d = m[0][0] * m[1][1] - m[0][1] * m[1][0]; return [[m[1][1] / d, -m[0][1] / d], [-m[1][0] / d, m[0][0] / d]]
 ok = True
 for _ in range(50):
     f = Fr(random.randint(0, 99), random.randint(1, 99))
     ok &= inv2([[Fr(0), Fr(1)], [Fr(1), f]]) == [[-f, 1], [1, 0]]                                    # Theorem 2
-    ok &= inv2([[-f, Fr(1)], [Fr(1), Fr(1)]]) == [[-1 / (1 + f), 1 / (1 + f)], [1 / (1 + f), f / (1 + f)]]  # Theorem 3(b)
-check("metric and dual metric of Theorems 2 and 3(b) are inverse to each other (50 random values of f)", ok)
+check("metric and dual metric of Theorem 2 are inverse to each other (50 random values of f)", ok)
 
 # ---------- Part 2: numerical illustration ----------
 def root(c, a, b):
@@ -116,21 +113,6 @@ def cellnorm(Q2, a, b):                # norm of the transfer matrix in the vari
     s = sum(t * t for t in m); d = m[0] * m[3] - m[1] * m[2]
     return math.sqrt((s + math.sqrt(max(s * s - 4 * d * d, 0.0))) / 2)
 
-lam3 = [root([1, -13, 26, -1], a, b) for a, b in ((10, 11), (2, 3), (0, 1))]
-e3 = eta([1, 0, 0], 13, lam3); fourpi2 = 4 * math.pi ** 2
-def q3(s):
-    f = math.sin(math.pi * s) ** 2; h1, h2, h3 = (x ** s * y for x, y in zip(lam3, e3))
-    r = lambda z: (1 + math.sin(math.pi * z) ** 2) ** -0.25; d = 1e-3
-    return -fourpi2 * (-f * h1 * h1 + h2 * h2 + 2 * h1 * h3 + h3 * h3) - (r(s + d) - 2 * r(s) + r(s - d)) / d / d / r(s)
-print("Theorem 3(b), l = (1,0,0): norm of the transfer matrix of the cell k-1/2 < s < k+1/2, compared with sqrt(1+e^(pi d))+e^(pi d/2),")
-print("  d = -q(k)/L_k -> 0 (the exact norm for w'' + (x^2-d) w = 0; it is 1+sqrt 2 = 2.4142 for d = 0)")
-for k in (1, 2, 3):
-    L = 2 * math.pi ** 2 * abs(e3[0]) * lam3[0] ** k; d = -q3(k) / L
-    n = cellnorm(q3, k - 0.5, k + 0.5); m = math.sqrt(1 + math.exp(math.pi * d)) + math.exp(math.pi * d / 2)
-    print("  k = %d: L = %.0f, d = %.4f, norm %.4f, compared with %.4f" % (k, L, d, n, m))
-check("Theorem 3(b): the two numbers agree within 3 percent for k = 3", abs(n / m - 1) < 0.03)
-print("  d for k = 5, 10, 15: " + " ".join("%.1e" % (-q3(k) / (2 * math.pi ** 2 * abs(e3[0]) * lam3[0] ** k)) for k in (5, 10, 15)))
-
 psi = lambda x: math.exp(-abs(x) ** -0.5) if x else 0.0
 rows = []
 for L in (1e2, 1e3, 1e4, 1e5):
@@ -140,7 +122,7 @@ for L in (1e2, 1e3, 1e4, 1e5):
         if L * psi(m) < 0.5 * m ** -1.5: a = m
         else: b = m
     rows.append((L, cellnorm(lambda x: (L * psi(x)) ** 2, -0.25, 0.25), 0.5 * a ** -0.5))
-for L, n, low in rows: print("Theorem 2, one zero of infinite order: Lambda = %.0e, norm %.3f, quantity a^(-1/2)/2 of Lemma 7: %.3f" % (L, n, low))
+for L, n, low in rows: print("Theorem 2, one zero of infinite order: Lambda = %.0e, norm %.3f, quantity a^(-1/2)/2 of Lemma 11: %.3f" % (L, n, low))
 check("Theorem 2: the norm grows with ln Lambda", all(rows[i + 1][1] > rows[i][1] + 0.3 for i in range(3)))
 check("Theorem 2: control, without a zero the norm stays 1", abs(cellnorm(lambda x: 1e6 * (1 + 0 * x), -0.25, 0.25) - 1) < 1e-3)
 print("RESULT ALL CHECKS PASSED" if not bad else f"RESULT {bad} CHECKS FAILED")
