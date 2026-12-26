@@ -1,19 +1,19 @@
 cff-version: 1.2.0
 message: "If you use these results or the programs, please cite them as below."
-title: "Classical and quantum completeness are not equivalent on closed manifolds"
+title: "Classical and quantum completeness on closed manifolds: neither implies the other"
 authors:
   - family-names: Canli
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-26
-version: "1.0"
+version: "2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-classical-quantum-completeness"
 preferred-citation:
   type: article
   status: preprint
-  title: "Classical and quantum completeness are not equivalent on closed manifolds"
+  title: "Classical and quantum completeness on closed manifolds: neither implies the other"
   authors:
     - family-names: Canli
       given-names: Arhan
